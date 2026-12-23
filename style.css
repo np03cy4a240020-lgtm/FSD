@@ -1,0 +1,498 @@
+/* =========================================================
+   StudyHub — Purple Theme (Week 4 Updated)
+   ========================================================= */
+
+/* GENERAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f6fc;
+    color: #252b42;
+    line-height: 1.7;
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #171c46, #4936a8, #7655d9);
+    color: white;
+    text-align: center;
+    padding: 75px 20px 85px;
+}
+
+header h1 {
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+}
+
+header p {
+    color: #e2ddff;
+    font-size: 17px;
+    max-width: 600px;
+    margin: auto;
+}
+
+/* MAIN CONTAINER */
+.container {
+    max-width: 1150px;
+    margin: 55px auto;
+    padding: 0 25px;
+}
+
+h2 {
+    color: #252b55;
+    font-size: 27px;
+    margin-bottom: 25px;
+    position: relative;
+    padding-left: 14px;
+}
+
+h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    height: 28px;
+    width: 5px;
+    background: #7655d9;
+    border-radius: 5px;
+}
+
+/* COURSE GRID */
+.course-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 25px;
+}
+
+/* COURSE CARDS */
+.course-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e9e8f3;
+    box-shadow: 0 5px 20px rgba(35, 31, 90, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.course-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(65, 48, 130, 0.15);
+}
+
+.course-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.course-card:hover img {
+    transform: scale(1.04);
+}
+
+.card-content {
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-content h3 {
+    color: #292d58;
+    font-size: 19px;
+    margin: 13px 0 10px;
+}
+
+.card-content p {
+    color: #70758a;
+    font-size: 14px;
+    margin-bottom: 13px;
+}
+
+/* CATEGORY LABEL */
+.category {
+    display: inline-block;
+    background: #eeeaff;
+    color: #6746c5;
+    padding: 5px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* COURSE SUMMARY */
+.summary-list {
+    background: white;
+    padding: 25px 30px 25px 50px;
+    border-radius: 15px;
+    border: 1px solid #e9e8f3;
+    box-shadow: 0 5px 20px rgba(35, 31, 90, 0.05);
+}
+
+.summary-list li {
+    padding: 10px 5px;
+    color: #555c75;
+    border-bottom: 1px solid #eeeef5;
+}
+
+.summary-list li:last-child {
+    border-bottom: none;
+}
+
+/* TOTAL STUDY TIME */
+.total-section {
+    background: linear-gradient(135deg, #29235f, #7655d9);
+    color: white;
+    border-radius: 18px;
+    text-align: center;
+    padding: 35px 20px;
+    box-shadow: 0 10px 25px rgba(75, 55, 160, 0.2);
+}
+
+.total-section h2 {
+    color: white;
+    padding-left: 0;
+}
+
+.total-section h2::before {
+    display: none;
+}
+
+.total-section p {
+    font-size: 19px;
+    color: #eeeaff;
+}
+
+.total-section strong {
+    color: white;
+    font-size: 25px;
+}
+
+/* FOOTER */
+footer {
+    background: #171c46;
+    color: #d8d9ed;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 70px;
+    font-size: 14px;
+}
+
+/* =========================================================
+   WEEK 4 ADDITIONS: Search, Pagination, CRUD Links, Forms
+   ========================================================= */
+
+/* Search + Filter Bar */
+.course-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    padding: 16px;
+    background: white;
+    border: 1px solid #e9e8f3;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(35, 31, 90, 0.05);
+}
+
+.course-search input[type="text"],
+.course-search select {
+    padding: 11px 14px;
+    border: 1px solid #dcd9f0;
+    border-radius: 9px;
+    background: #faf9ff;
+    color: #252b42;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-search input[type="text"] {
+    flex: 1 1 220px;
+}
+
+.course-search input[type="text"]:focus,
+.course-search select:focus {
+    border-color: #7655d9;
+    box-shadow: 0 0 0 3px rgba(118, 85, 217, 0.15);
+}
+
+.course-search button {
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 9px;
+    background: #6746c5;
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.course-search button:hover {
+    background: #4936a8;
+    transform: translateY(-1px);
+}
+
+.course-search a {
+    color: #6746c5;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    padding: 6px 8px;
+}
+
+.course-search a:hover {
+    text-decoration: underline;
+}
+
+/* Card Links (Explore / Edit / Delete) */
+.card-content a {
+    color: #6746c5;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.card-content a:hover {
+    text-decoration: underline;
+}
+
+/* Pagination */
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 28px;
+    color: #70758a;
+    font-size: 14px;
+}
+
+.pagination a {
+    padding: 8px 15px;
+    border: 1px solid #e9e8f3;
+    border-radius: 9px;
+    background: white;
+    color: #6746c5;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.pagination a:hover {
+    background: #eeeaff;
+    border-color: #7655d9;
+}
+
+/* Empty state message */
+.course-container > p,
+.container > p {
+    color: #70758a;
+    font-size: 15px;
+}
+
+/* =========================================================
+   CRUD PAGES: add.php / edit.php / delete.php
+   ========================================================= */
+
+body > h1 {
+    max-width: 720px;
+    margin: 45px auto 20px;
+    padding: 0 25px;
+    color: #252b55;
+    font-size: 30px;
+    letter-spacing: -0.5px;
+}
+
+body > ul {
+    max-width: 720px;
+    margin: 0 auto 20px;
+    padding: 15px 20px 15px 38px;
+    background: #fff0f0;
+    border: 1px solid #f3c4c4;
+    border-radius: 12px;
+    color: #b42318;
+    font-size: 14px;
+    list-style: disc;
+}
+
+body > form {
+    max-width: 720px;
+    margin: 0 auto 25px;
+    padding: 28px;
+    background: white;
+    border: 1px solid #e9e8f3;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(35, 31, 90, 0.06);
+}
+
+body > form label {
+    display: inline-block;
+    margin-bottom: 5px;
+    color: #252b55;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+body > form input[type="text"],
+body > form input[type="url"],
+body > form input[type="number"],
+body > form input[type="file"],
+body > form textarea,
+body > form select {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #dcd9f0;
+    border-radius: 9px;
+    background: #faf9ff;
+    color: #252b42;
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body > form input[type="text"]:focus,
+body > form input[type="url"]:focus,
+body > form input[type="number"]:focus,
+body > form textarea:focus,
+body > form select:focus {
+    border-color: #7655d9;
+    box-shadow: 0 0 0 3px rgba(118, 85, 217, 0.15);
+}
+
+body > form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+body > form button[type="submit"] {
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #4936a8, #7655d9);
+    color: white;
+    font: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(75, 55, 160, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+body > form button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(75, 55, 160, 0.35);
+}
+
+body > p {
+    max-width: 720px;
+    margin: 0 auto 45px;
+    padding: 0 25px;
+    font-size: 14px;
+}
+
+body > p a {
+    color: #6746c5;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+body > p a:hover {
+    text-decoration: underline;
+}
+
+/* Delete confirmation link */
+body > form button[type="submit"] + a {
+    display: inline-block;
+    margin-left: 16px;
+    color: #70758a;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+body > form button[type="submit"] + a:hover {
+    color: #252b42;
+    text-decoration: underline;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+    header {
+        padding: 55px 18px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    .container {
+        margin: 35px auto;
+        padding: 0 18px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    .course-container {
+        grid-template-columns: 1fr;
+    }
+
+    .course-card img {
+        height: 200px;
+    }
+
+    .summary-list {
+        padding: 20px 20px 20px 40px;
+    }
+
+    .course-search {
+        padding: 12px;
+    }
+
+    .course-search input[type="text"],
+    .course-search select,
+    .course-search button {
+        width: 100%;
+    }
+
+    body > h1 {
+        font-size: 24px;
+        margin-top: 30px;
+    }
+
+    body > form {
+        padding: 20px;
+        margin-left: 18px;
+        margin-right: 18px;
+    }
+
+    body > ul,
+    body > p {
+        margin-left: 18px;
+        margin-right: 18px;
+        padding-left: 18px;
+    }
+}
